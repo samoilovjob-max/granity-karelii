@@ -194,8 +194,8 @@ module.exports = [
     id: "sleby",
     category: "construction",
     order: 9,
-    name: "Слэбы",
-    summary: "Крупноформатные плиты распила для столешниц, стел и облицовки.",
+    name: "Корки",
+    summary: "Крупноформатные корки (слэбы) распила для столешниц, стел и облицовки.",
     granites: [
       "gabbro-diabaz", // документ: габброиды
       "onezhskiy-labradorit", // документ
