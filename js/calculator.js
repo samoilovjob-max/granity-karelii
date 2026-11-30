@@ -159,7 +159,13 @@
         if (open) {
           const focusEl = orderForm.querySelector('[name="phone"]') || orderForm.querySelector('[name="name"]');
           if (focusEl) focusEl.focus({ preventScroll: true });
-          orderPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          const reduceMotion =
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          orderPanel.scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "nearest"
+          });
         }
       });
 

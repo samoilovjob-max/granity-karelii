@@ -1,6 +1,11 @@
 (() => {
   const INTERVAL_DEFAULT = 7000;
   const SWIPE_THRESHOLD = 48;
+  const DOTS_MAX = 6;
+  const reduceMotionQuery =
+    typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
 
   const carousels = [...document.querySelectorAll("[data-carousel]")];
 
@@ -9,8 +14,46 @@
   let lightboxRoot = null;
   let lightboxImages = [];
 
+  function prefersReducedMotion() {
+    return Boolean(reduceMotionQuery && reduceMotionQuery.matches);
+  }
+
   function slidesOf(root) {
     return [...root.querySelectorAll(".photo-carousel-slide")];
+  }
+
+  function updateStatus(root, index, total) {
+    const status = root.querySelector("[data-status]");
+    if (!status) return;
+    status.textContent = `${index + 1} / ${total}`;
+  }
+
+  function blurNavControl(el) {
+    if (el && typeof el.blur === "function") el.blur();
+  }
+
+  /** >6 slides: replace long dot row with compact «‹ 1 / N ›» (fewer nodes, clearer frame). */
+  function ensureCompactPager(root) {
+    const slides = slidesOf(root);
+    const total = slides.length;
+    if (total <= DOTS_MAX) return;
+
+    root.classList.add("photo-carousel--compact");
+    const dots = root.querySelector(".photo-carousel-dots");
+    if (dots) dots.remove();
+
+    let pager = root.querySelector("[data-pager]");
+    if (!pager) {
+      pager = document.createElement("div");
+      pager.className = "photo-carousel-pager";
+      pager.setAttribute("data-pager", "");
+      pager.innerHTML =
+        '<button type="button" class="photo-carousel-pager-btn" data-prev aria-label="Предыдущее фото">‹</button>' +
+        `<span class="photo-carousel-status" data-status aria-live="polite">1 / ${total}</span>` +
+        '<button type="button" class="photo-carousel-pager-btn" data-next aria-label="Следующее фото">›</button>';
+      root.appendChild(pager);
+    }
+    updateStatus(root, currentIndex(root), total);
   }
 
   function slideSrc(img, { full = false } = {}) {
@@ -67,6 +110,7 @@
       if (active) dot.setAttribute("aria-current", "true");
       else dot.removeAttribute("aria-current");
     });
+    updateStatus(root, next, slides.length);
     root.dataset.index = String(next);
     if (restart) restartTimer(root);
   }
@@ -78,6 +122,8 @@
   function restartTimer(root) {
     clearInterval(root._timer);
     root._timer = null;
+    // Manual prev/next/dots stay; autoplay off for motion sensitivity.
+    if (prefersReducedMotion()) return;
     if (root.dataset.paused === "1" || document.hidden) return;
     const ms = Number(root.dataset.interval) || INTERVAL_DEFAULT;
     root._timer = setInterval(() => {
@@ -192,9 +238,23 @@
 
     lightbox.addEventListener("click", (event) => {
       if (event.target.closest(".js-lead")) return;
-      if (event.target.closest("[data-close]")) closeLightbox();
-      else if (event.target.closest("[data-prev]")) stepLightbox(-1);
-      else if (event.target.closest("[data-next]")) stepLightbox(1);
+      const closeBtn = event.target.closest("[data-close]");
+      if (closeBtn) {
+        closeLightbox();
+        blurNavControl(closeBtn);
+        return;
+      }
+      const prevBtn = event.target.closest("[data-prev]");
+      if (prevBtn) {
+        stepLightbox(-1);
+        blurNavControl(prevBtn);
+        return;
+      }
+      const nextBtn = event.target.closest("[data-next]");
+      if (nextBtn) {
+        stepLightbox(1);
+        blurNavControl(nextBtn);
+      }
     });
 
     bindDrag(lightbox.querySelector(".photo-lightbox-figure"), (dir) => stepLightbox(dir));
@@ -307,6 +367,7 @@
   carousels.forEach((root) => {
     root.dataset.index = "0";
     root.dataset.paused = "1";
+    ensureCompactPager(root);
     hydrateAround(root, 0, { neighbors: false });
 
     root.addEventListener("click", (event) => {
@@ -314,18 +375,22 @@
       if (prev && root.contains(prev)) {
         event.preventDefault();
         goTo(root, currentIndex(root) - 1);
+        // Mouse click leaves :focus → :focus-within keeps chrome lit; blur clears it.
+        blurNavControl(prev);
         return;
       }
       const next = event.target.closest("[data-next]");
       if (next && root.contains(next)) {
         event.preventDefault();
         goTo(root, currentIndex(root) + 1);
+        blurNavControl(next);
         return;
       }
       const dot = event.target.closest(".photo-carousel-dot[data-index]");
       if (dot && root.contains(dot)) {
         event.preventDefault();
         goTo(root, Number(dot.getAttribute("data-index") || 0));
+        blurNavControl(dot);
       }
     });
 
@@ -351,7 +416,7 @@
         touched = false;
         return;
       }
-      if (event.target.closest(".photo-carousel-nav")) return;
+      if (event.target.closest(".photo-carousel-nav, .photo-carousel-pager")) return;
       openLightbox(root, currentIndex(root));
     });
 
@@ -381,4 +446,22 @@
       }
     });
   });
+
+  if (reduceMotionQuery) {
+    const onMotionPrefChange = () => {
+      carousels.forEach((root) => {
+        if (prefersReducedMotion()) {
+          clearInterval(root._timer);
+          root._timer = null;
+        } else if (root.dataset.paused !== "1" && !document.hidden) {
+          restartTimer(root);
+        }
+      });
+    };
+    if (typeof reduceMotionQuery.addEventListener === "function") {
+      reduceMotionQuery.addEventListener("change", onMotionPrefChange);
+    } else if (typeof reduceMotionQuery.addListener === "function") {
+      reduceMotionQuery.addListener(onMotionPrefChange);
+    }
+  }
 })();
