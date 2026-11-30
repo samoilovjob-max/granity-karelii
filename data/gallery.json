@@ -321,9 +321,9 @@
     {
       "id": "prod-bruschatka-001_svetlye-kubiki",
       "src": "images/products/bruschatka/001_svetlye-kubiki.webp",
-      "caption": "Брусчатка: светлые кубики",
-      "title": "Брусчатка кубическая",
-      "stone": "Возрождение",
+      "caption": "Брусчатка полно пиленная, габбро-диабаз",
+      "title": "Брусчатка полно пиленная",
+      "stone": "Габбро-диабаз",
       "category": "construction",
       "tags": [
         "product",
@@ -412,8 +412,8 @@
     {
       "id": "prod-sleby-002_naklonnye-sleby",
       "src": "images/products/sleby/002_naklonnye-sleby.webp",
-      "caption": "Слэбы: наклонные слэбы",
-      "title": "Слэбы",
+      "caption": "Корки: наклонные слэбы",
+      "title": "Корки",
       "stone": "Габбро-диабаз",
       "category": "construction",
       "tags": [
@@ -425,8 +425,8 @@
     {
       "id": "prod-sleby-001_shtabeli-plit",
       "src": "images/products/sleby/001_shtabeli-plit.webp",
-      "caption": "Слэбы: штабели плит",
-      "title": "Слэбы",
+      "caption": "Корки: штабели плит",
+      "title": "Корки",
       "stone": "Габбро-диабаз",
       "category": "construction",
       "tags": [
@@ -438,8 +438,8 @@
     {
       "id": "prod-sleby-004_ryady-slebov",
       "src": "images/products/sleby/004_ryady-slebov.webp",
-      "caption": "Слэбы: ряды слэбов",
-      "title": "Слэбы на складе",
+      "caption": "Корки: ряды слэбов",
+      "title": "Корки на складе",
       "stone": "Габбро-диабаз",
       "category": "construction",
       "tags": [
@@ -503,8 +503,8 @@
     {
       "id": "prod-sleby-003_faktura-sleba",
       "src": "images/products/sleby/003_faktura-sleba.webp",
-      "caption": "Слэбы: фактура слэба",
-      "title": "Фактура слэба",
+      "caption": "Корки: фактура корки",
+      "title": "Фактура корки",
       "stone": "Габбро-диабаз",
       "category": "construction",
       "tags": [
