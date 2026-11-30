@@ -10,3 +10,6 @@ scripts/lh-*.json
 
 # Intermediate image fix scratch
 images/**/_fixed/
+
+# Local preview / Impeccable scratch
+.tmp-preview/

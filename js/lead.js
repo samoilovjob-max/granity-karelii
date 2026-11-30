@@ -516,7 +516,13 @@
     if (inline) {
       inline.dataset.topic = topic;
       applyTopic(inline, topic);
-      document.getElementById("zayavka").scrollIntoView({ behavior: "smooth", block: "start" });
+      const reduceMotion =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("zayavka").scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start"
+      });
       const name = inline.querySelector("[name=name]");
       if (name) name.focus({ preventScroll: true });
       return;

@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T08:40:00.000Z",
+  "title": "Design System: Гранит Карелии",
+  "extensions": {
+    "colorMeta": {
+      "brand-primary": {
+        "role": "primary",
+        "displayName": "Karelian Slate",
+        "canonical": "#233B46",
+        "tonalRamp": ["#0F1A1F", "#16262E", "#1C313A", "#233B46", "#3A5560", "#6A7F88", "#A8B4B9", "#E4E9EB"]
+      },
+      "brand-dark": {
+        "role": "primary",
+        "displayName": "Forge Charcoal",
+        "canonical": "#252A2C",
+        "tonalRamp": ["#101213", "#171A1C", "#1E2224", "#252A2C", "#3F4548", "#6B7174", "#A9ADB0", "#E6E7E8"]
+      },
+      "accent-cta": {
+        "role": "secondary",
+        "displayName": "Quarry Terra",
+        "canonical": "#B55C37",
+        "tonalRamp": ["#3A1C10", "#5C2C18", "#8A4226", "#B55C37", "#C67A57", "#D9A288", "#EBCFC0", "#F7EDE8"]
+      },
+      "accent-cta-hover": {
+        "role": "secondary",
+        "displayName": "Quarry Terra Deep",
+        "canonical": "#A85432",
+        "tonalRamp": ["#34180E", "#532616", "#7E3D24", "#A85432", "#BE7355", "#D39D86", "#E8CBBD", "#F6EBE5"]
+      },
+      "bg-page": {
+        "role": "neutral",
+        "displayName": "Mill Paper",
+        "canonical": "#F1F1EE",
+        "tonalRamp": ["#2A2A28", "#4A4A46", "#7A7A74", "#A8A8A2", "#C9C9C4", "#E0E0DC", "#F1F1EE", "#FAFAF8"]
+      },
+      "bg-card": {
+        "role": "neutral",
+        "displayName": "Workshop White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#2C2C2C", "#4F4F4F", "#7A7A7A", "#A8A8A8", "#D0D0D0", "#E8E8E8", "#F5F5F5", "#FFFFFF"]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#25282A",
+        "tonalRamp": ["#101213", "#171A1C", "#1E2224", "#25282A", "#3F4448", "#6B7074", "#A9ADB0", "#E6E7E8"]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Stone Mist",
+        "canonical": "#556066",
+        "tonalRamp": ["#1C2022", "#2E3538", "#41494D", "#556066", "#738086", "#9AADB4", "#C5D0D4", "#E8EEF0"]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline Border",
+        "canonical": "#D5DADB",
+        "tonalRamp": ["#3A4042", "#5C6467", "#879094", "#AAB3B6", "#C2C9CC", "#D5DADB", "#E6EAEC", "#F3F5F6"]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Moss OK",
+        "canonical": "#2E6B5B",
+        "tonalRamp": ["#0F241E", "#183830", "#225246", "#2E6B5B", "#4A8A78", "#7AB0A0", "#B5D4CA", "#E5F1ED"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page and stone hero H1 only." },
+      "headline": { "displayName": "Headline", "purpose": "Section and card titles." },
+      "body": { "displayName": "Body", "purpose": "Running copy and leads." },
+      "label": { "displayName": "Technical label", "purpose": "Eyebrows, density, mono specs." }
+    },
+    "shadows": [
+      {
+        "name": "panel",
+        "value": "0 18px 40px rgba(37, 42, 44, 0.08)",
+        "purpose": "Elevated calc/form panels and white cards."
+      },
+      {
+        "name": "lead-rest",
+        "value": "0 4px 10px rgba(37, 42, 44, 0.18), 0 12px 28px rgba(181, 92, 55, 0.38)",
+        "purpose": "Lead CTA at rest."
+      },
+      {
+        "name": "lead-hover",
+        "value": "0 6px 14px rgba(37, 42, 44, 0.22), 0 18px 36px rgba(181, 92, 55, 0.5)",
+        "purpose": "Lead CTA hover/focus."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default interactive easing (--ease)."
+      },
+      {
+        "name": "carousel-fade",
+        "value": "opacity 0.45s ease",
+        "purpose": "Slide crossfade; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "lead-shimmer",
+        "value": "1.1s ease-out 1",
+        "purpose": "Single-pass shimmer on lead CTA hover/focus only."
+      }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "479px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "nav", "value": "900px" },
+      { "name": "lg", "value": "920px" },
+      { "name": "xl", "value": "1100px" },
+      { "name": "xxl", "value": "1200px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default solid CTA for forms and actions.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Запросить расчёт</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0.7rem 1.1rem;border:0;border-radius:4px;background:#B55C37;color:#fff;font:600 1rem Manrope,Arial,sans-serif;cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s}.ds-btn-primary:hover{background:#A85432;transform:translateY(-1px)}.ds-btn-primary:focus-visible{outline:2px solid #233B46;outline-offset:2px}"
+    },
+    {
+      "name": "Lead Button",
+      "kind": "button",
+      "refersTo": "button-lead",
+      "description": "Primary lead CTA with hover-only shimmer.",
+      "html": "<button class=\"ds-btn-lead\" type=\"button\">Оставить заявку</button>",
+      "css": ".ds-btn-lead{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.82rem 1.28rem;border:0;border-radius:4px;background:#B55C37;color:#fff;font:700 1rem Manrope,Arial,sans-serif;box-shadow:0 4px 10px rgba(37,42,44,.18),0 12px 28px rgba(181,92,55,.38);cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),background .2s,box-shadow .25s}.ds-btn-lead:hover,.ds-btn-lead:focus-visible{transform:scale(1.03);background:#A85432;box-shadow:0 6px 14px rgba(37,42,44,.22),0 18px 36px rgba(181,92,55,.5)}.ds-btn-lead:focus-visible{outline:2px solid #233B46;outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary outline action.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Каталог</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.1rem;border:1px solid #D5DADB;border-radius:4px;background:transparent;color:#233B46;font:600 1rem Manrope,Arial,sans-serif;cursor:pointer}.ds-btn-ghost:hover{border-color:#233B46}.ds-btn-ghost:focus-visible{outline:2px solid #233B46;outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Form and calculator inputs.",
+      "html": "<label class=\"ds-field\">Имя<input class=\"ds-input\" type=\"text\" placeholder=\"ООО Камень\"></label>",
+      "css": ".ds-field{display:grid;gap:.4rem;font:400 .86rem Manrope,Arial,sans-serif;color:#556066}.ds-input{width:100%;min-height:46px;border:1px solid #D5DADB;border-radius:4px;background:#fff;color:#25282A;padding:.65rem .8rem;font:400 1rem Manrope,Arial,sans-serif}.ds-input:focus{outline:2px solid rgba(35,59,70,.18);border-color:#233B46}"
+    },
+    {
+      "name": "Panel Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White elevated panel for forms and results.",
+      "html": "<div class=\"ds-card\"><h3>Расчёт партии</h3><p>Партия под машину до 20 т.</p></div>",
+      "css": ".ds-card{background:#fff;border:1px solid #D5DADB;border-radius:6px;box-shadow:0 18px 40px rgba(37,42,44,.08);padding:1.25rem;color:#25282A;font:400 1rem/1.5 Manrope,Arial,sans-serif}.ds-card h3{margin:0 0 .5rem;font-size:1.15rem;font-weight:700;color:#252A2C}.ds-card p{margin:0;color:#556066}"
+    },
+    {
+      "name": "Site Nav Link",
+      "kind": "nav",
+      "refersTo": "button-ghost",
+      "description": "Header navigation link with 44px target.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Продукция</a><a href=\"#\">Породы</a><a class=\"is-active\" href=\"#\">Контакты</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:.95rem;align-items:center}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;font:400 .9rem Manrope,Arial,sans-serif;color:#233B46;text-decoration:none}.ds-nav a:hover,.ds-nav a.is-active{color:#B55C37}.ds-nav a:focus-visible{outline:2px solid #B55C37;outline-offset:2px}"
+    },
+    {
+      "name": "Technical Eyebrow",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Mono uppercase eyebrow for section labels.",
+      "html": "<p class=\"ds-eyebrow\">Оптовые поставки</p>",
+      "css": ".ds-eyebrow{margin:0;text-transform:uppercase;letter-spacing:.12em;font:400 .75rem \"IBM Plex Mono\",monospace;color:#556066}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Карельский цех на светлой бумаге",
+    "overview": "Визуальная система спокойная и промышленно-честная: светлый бумажный фон, тёмный сине-серый бренд и один тёплый терракотовый акцент для действий. Плотность средняя — каталог, калькуляторы и B2B-формы читаются как рабочие поверхности, а не как витрина розницы. Типографика опирается на Manrope для заголовков и текста; IBM Plex Mono — только для технических подписей. Motion сдержанный: короткие hover-сдвиги, без бесконечных декоративных циклов; prefers-reduced-motion отключает autoplay каруселей и shimmer CTA.",
+    "keyCharacteristics": [
+      "Один акцентный CTA-цвет на белом ≥4.5:1",
+      "Контейнер 1120px, sticky header с лёгким blur",
+      "Touch targets ≥44–46px на навигации, фильтрах, кнопках и точках карусели",
+      "Фото гранита — главный визуальный якорь; UI не конкурирует с камнем"
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Терракот — только на CTA и фокус-акцентах; фон, нав и карточки остаются в нейтралях.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Не подключать второй display-шрифт; заголовки остаются Manrope.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Motion Rule",
+        "body": "Нет бесконечных glow/shimmer в покое; autoplay карусели выключается при prefers-reduced-motion.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do держать CTA на #B55C37 (или темнее) на белом фоне.",
+      "Do оставлять фото камня главным визуалом секции.",
+      "Do уважать prefers-reduced-motion для autoplay и декоративного motion.",
+      "Do использовать B2B-язык в UI-копирайте («оптом», «от производителя»)."
+    ],
+    "donts": [
+      "Don't вводить фиолетовые/индиго градиенты или glow-neon акценты.",
+      "Don't ставить бесконечный shimmer/pulse на CTA в покое.",
+      "Don't уменьшать hit-area точек/фильтров ниже 44px.",
+      "Don't добавлять розничные формулировки («купить недорого», «заказать надгробие») в интерфейс."
+    ]
+  }
+}

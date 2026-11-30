@@ -217,6 +217,23 @@ function head(prefix, title, description, extra = "", pagePath = "", ogImage = D
 <body>`;
 }
 
+/** Dots for ≤6 slides; compact «1 / N» pager above that (keeps DOM light). */
+const CAROUSEL_DOTS_MAX = 6;
+
+function carouselControlsMarkup(count) {
+  if (count > CAROUSEL_DOTS_MAX) {
+    return `<div class="photo-carousel-pager" data-pager>
+        <button type="button" class="photo-carousel-pager-btn" data-prev aria-label="Предыдущее фото">‹</button>
+        <span class="photo-carousel-status" data-status aria-live="polite">1 / ${count}</span>
+        <button type="button" class="photo-carousel-pager-btn" data-next aria-label="Следующее фото">›</button>
+      </div>`;
+  }
+  const dots = Array.from({ length: count }, (_, index) =>
+    `<button type="button" class="photo-carousel-dot${index === 0 ? " is-active" : ""}" data-index="${index}" aria-label="Фото ${index + 1}"${index === 0 ? ' aria-current="true"' : ""}></button>`
+  ).join("");
+  return `<div class="photo-carousel-dots" role="tablist" aria-label="Выбор фото">${dots}</div>`;
+}
+
 function photoCarousel(rels, prefix, name, photoKey, compact) {
   const slides = rels
     .map((rel, index) => {
@@ -230,19 +247,14 @@ function photoCarousel(rels, prefix, name, photoKey, compact) {
         </div>`;
     })
     .join("");
-  const dots = rels
-    .map(
-      (_, index) =>
-        `<button type="button" class="photo-carousel-dot${index === 0 ? " is-active" : ""}" data-index="${index}" aria-label="Фото ${index + 1}"${index === 0 ? ' aria-current="true"' : ""}></button>`
-    )
-    .join("");
+  const compactPager = rels.length > CAROUSEL_DOTS_MAX;
   const caption = compact ? "" : `<figcaption>${esc(name)}</figcaption>`;
   return `<figure class="stone-photo stone-photo--carousel" data-photo="${photoKey}">
-      <div class="photo-carousel" data-carousel data-interval="7000" aria-roledescription="карусель" aria-label="Фотографии: ${esc(name)}">
+      <div class="photo-carousel${compactPager ? " photo-carousel--compact" : ""}" data-carousel data-interval="7000" aria-roledescription="карусель" aria-label="Фотографии: ${esc(name)}">
         <div class="photo-carousel-track" data-track>${slides}</div>
         <button type="button" class="photo-carousel-nav photo-carousel-prev" data-prev aria-label="Предыдущее фото">‹</button>
         <button type="button" class="photo-carousel-nav photo-carousel-next" data-next aria-label="Следующее фото">›</button>
-        <div class="photo-carousel-dots" role="tablist" aria-label="Выбор фото">${dots}</div>
+        ${carouselControlsMarkup(rels.length)}
       </div>
       ${caption}
     </figure>`;
@@ -925,19 +937,14 @@ ${indent}${end}`;
         </div>`;
     })
     .join("");
-  const dots = items
-    .map(
-      (_, index) =>
-        `<button type="button" class="photo-carousel-dot${index === 0 ? " is-active" : ""}" data-index="${index}" aria-label="Фото ${index + 1}"${index === 0 ? ' aria-current="true"' : ""}></button>`
-    )
-    .join("");
+  const compactPager = items.length > CAROUSEL_DOTS_MAX;
   return `${start}
 ${indent}<figure class="${figureClass}">
-${indent}  <div class="photo-carousel" data-carousel data-interval="${interval}" aria-roledescription="карусель" aria-label="${esc(label)}">
+${indent}  <div class="photo-carousel${compactPager ? " photo-carousel--compact" : ""}" data-carousel data-interval="${interval}" aria-roledescription="карусель" aria-label="${esc(label)}">
 ${indent}    <div class="photo-carousel-track" data-track>${slides}</div>
 ${indent}    <button type="button" class="photo-carousel-nav photo-carousel-prev" data-prev aria-label="Предыдущее фото">‹</button>
 ${indent}    <button type="button" class="photo-carousel-nav photo-carousel-next" data-next aria-label="Следующее фото">›</button>
-${indent}    <div class="photo-carousel-dots" role="tablist" aria-label="Выбор фото">${dots}</div>
+${indent}    ${carouselControlsMarkup(items.length)}
 ${indent}  </div>
 ${indent}</figure>
 ${indent}${end}`;
