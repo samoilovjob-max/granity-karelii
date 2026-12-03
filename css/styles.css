@@ -817,6 +817,7 @@ summary:focus-visible {
 .crumbs {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.4rem;
   margin: 0 0 1rem;
   color: var(--color-muted);
